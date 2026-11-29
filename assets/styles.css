@@ -669,6 +669,7 @@ table.compare tr:last-child > * { border-bottom: 0; }
 .js .pricing[data-mode="a"] [data-per="m"],
 .js .pricing[data-mode="m"] [data-per="a"] { display: none; }
 .pricing .plans { max-width: 820px; margin-inline: auto; margin-top: 0; }
+.pricing .plans--3 { max-width: 1120px; }
 .plan__sub { font-size: .9rem; color: var(--muted); margin-bottom: 1.1em; min-height: 1.5em; }
 .plan__sub strong { color: var(--sage-deep); }
 .pricing__foot { margin-top: 22px; text-align: center; font-size: .93rem; }
