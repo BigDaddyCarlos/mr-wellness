@@ -774,3 +774,39 @@ table.compare tr:last-child > * { border-bottom: 0; }
 .t-bluedeep { --tone: var(--blue-deep); --tone-deep: var(--blue-deep); }
 @media (max-width: 1100px) { .fgrid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .fgrid { grid-template-columns: 1fr; } }
+/* ---------- Todo lo que trae Ikite: listas desplegables (29 nov 2026) ---------- */
+.facc-list { display: grid; gap: 12px; max-width: 900px; }
+.facc { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--tone); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+.facc > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto auto; gap: 4px 14px; align-items: center; padding: 16px 20px; min-height: 64px; }
+.facc > summary::-webkit-details-marker { display: none; }
+.facc > summary:hover .facc__chev { background: color-mix(in srgb, var(--tone) 30%, var(--surface)); }
+.facc__name { grid-column: 1; font-weight: 800; font-size: 1.15rem; color: var(--ink); letter-spacing: -.01em; }
+.facc__name small { font-weight: 600; font-size: .85rem; color: var(--muted); }
+.facc__line { grid-column: 1; font-weight: 600; font-size: 1rem; line-height: 1.4; color: var(--tone-deep); }
+.facc__badge { grid-column: 2; grid-row: 1 / span 2; }
+.facc__chev { grid-column: 3; grid-row: 1 / span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--tone-deep); background: color-mix(in srgb, var(--tone) 18%, var(--surface)); transition: transform .25s ease, background-color .2s ease; }
+.facc[open] .facc__chev { transform: rotate(180deg); }
+.fitems { list-style: none; padding: 0 20px 8px; margin: 0; border-top: 1px solid var(--line); }
+.fitems > li { border-bottom: 1px solid var(--line); }
+.fitems > li:last-child { border-bottom: 0; }
+.fitem > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; min-height: 48px; align-items: center; }
+.fitem > summary::-webkit-details-marker { display: none; }
+.fitem__t { grid-column: 1; font-weight: 700; font-size: .98rem; color: var(--ink); }
+.fitem__v { grid-column: 1; font-size: .95rem; line-height: 1.45; color: var(--ink-2); }
+.fitem__plus { grid-column: 2; grid-row: 1 / span 2; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; font-weight: 800; font-size: 1.1rem; color: var(--tone-deep); background: color-mix(in srgb, var(--tone) 14%, var(--surface)); transition: transform .2s ease; }
+.fitem[open] .fitem__plus { transform: rotate(45deg); }
+.fitem__fact { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--tone) 9%, var(--surface)); font-size: .92rem; line-height: 1.5; color: var(--ink-2); }
+@media (max-width: 560px) {
+  .facc > summary { grid-template-columns: 1fr auto; padding: 14px 16px; }
+  .facc__badge { grid-column: 1; grid-row: auto; justify-self: start; }
+  .facc__chev { grid-column: 2; grid-row: 1 / span 3; }
+  .fitems { padding: 0 16px 6px; }
+}
+/* ---------- Por qué hice Ikite (ikite-app.html) ---------- */
+.historia__grid { display: grid; grid-template-columns: 1.4fr .9fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+.historia__texto p { font-size: 1.04rem; line-height: 1.7; }
+.historia__cita { position: sticky; top: 96px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(22px, 3vw, 32px); box-shadow: var(--shadow); }
+.historia__cita .pull { margin: 0; }
+.historia__firma { margin-top: 18px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.historia__firma span { font-weight: 500; font-size: .88rem; color: var(--muted); }
+@media (max-width: 900px) { .historia__grid { grid-template-columns: 1fr; } .historia__cita { position: static; } }

@@ -88,8 +88,18 @@
 
   <url>
     <loc>https://mr-wellness.com/ikite-app.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mr-wellness.com/ikite-app.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mr-wellness.com/english-ikite.html"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://mr-wellness.com/english-ikite.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mr-wellness.com/ikite-app.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mr-wellness.com/english-ikite.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 
   <url>
