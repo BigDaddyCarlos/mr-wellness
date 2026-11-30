@@ -1,7 +1,7 @@
 // GENERADO: no se edita a mano.
 // Sale de eatwell/src/motor/para-el-panel.ts con «node armar-motor-del-panel.mjs».
 // Es el mismo motor de la app, para que el nutriólogo vea la misma tendencia
-// que su paciente. huella: ba589929678e
+// que su paciente. huella: 579db8222676
 // src/motor/tendencia.ts
 var ALFA = 0.15;
 var BETA = 0.05;
@@ -163,7 +163,14 @@ function calcularTendencia(dias, alfa = ALFA, beta = BETA) {
   return puntos;
 }
 
+// src/i18n/actual.ts
+var actual = "es";
+function idiomaActual() {
+  return actual;
+}
+
 // src/motor/metas.ts
+var enIngles = () => idiomaActual() === "en";
 function leerProgreso(objetivo, cambioKgPorSemana, composicion) {
   const quieto = Math.abs(cambioKgPorSemana) < 0.15;
   const sube = cambioKgPorSemana > 0;
@@ -177,14 +184,8 @@ function leerProgreso(objetivo, cambioKgPorSemana, composicion) {
     case "subir_musculo":
       return quieto ? "Mantener tu peso estable ya es constancia. Para construir m\xFAsculo hace falta comer un poco por encima de tu gasto; si llevas dos semanas as\xED, probablemente falta comida." : sube ? "Vas subiendo, que es lo que buscas. Ganar despacio es lo que hace que sea m\xFAsculo y no grasa \u2014 por eso el ritmo est\xE1 topado." : "Bajar de peso no es malo en s\xED. Pero tu objetivo es ganar m\xFAsculo, y con el cuerpo en d\xE9ficit construir es muy dif\xEDcil: come un poco m\xE1s.";
     case "mantener":
-      return quieto ? "Tu peso est\xE1 estable, que es exactamente lo que buscas." : `Vas de cerca con tu peso, y eso ya es la mitad del trabajo. Te est\xE1s ${sube ? "moviendo hacia arriba" : "moviendo hacia abajo"} y tu objetivo es mantenerte: si no fue a prop\xF3sito, un ajuste chico de calor\xEDas lo corrige.`;
+      return quieto ? "Tu peso est\xE1 estable, que es exactamente lo que buscas." : enIngles() ? `You\u2019re staying close to your weight, and that\u2019s already half the work. You\u2019re moving ${sube ? "up" : "down"} and your goal is to maintain: if it wasn\u2019t on purpose, a small calorie adjustment fixes it.` : `Vas de cerca con tu peso, y eso ya es la mitad del trabajo. Te est\xE1s ${sube ? "moviendo hacia arriba" : "moviendo hacia abajo"} y tu objetivo es mantenerte: si no fue a prop\xF3sito, un ajuste chico de calor\xEDas lo corrige.`;
   }
-}
-
-// src/i18n/actual.ts
-var actual = "es";
-function idiomaActual() {
-  return actual;
 }
 
 // src/motor/objetivos.ts
