@@ -508,6 +508,7 @@ h1 em, h2 em {
 .levels__more { margin-top: 22px; }
 @media (max-width: 1100px) { .levels { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .levels { grid-template-columns: 1fr; } }
+@media (min-width: 1101px) { .levels:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 1101px) { .level > p:last-child { min-height: 6em; } }
 
 /* ---------- Todo lo que trae Ikite ---------- */
